@@ -1,0 +1,85 @@
+<?php
+$dados = $_SESSION['candidatura_sucesso'] ?? [];
+
+$content = '
+<div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-6">
+    <div class="text-center mb-6">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-gray-800">Candidatura Registrada!</h2>
+        <p class="text-gray-600 mt-2">Sua candidatura foi confirmada com sucesso</p>
+    </div>
+
+    <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+        <h3 class="font-semibold text-green-800 mb-3 text-center">Comprovante de Candidatura</h3>
+        <div class="space-y-2 text-sm">
+            <div class="flex justify-between">
+                <span class="font-medium">Nome:</span>
+                <span>' . htmlspecialchars($dados[\'nome\']) . ' ' . htmlspecialchars($dados[\'sobrenome\']) . '</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="font-medium">Número:</span>
+                <span class="font-bold text-lg">' . htmlspecialchars($dados[\'numero\']) . '</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="font-medium">Eleição:</span>
+                <span>' . htmlspecialchars($dados[\'eleicao\']) . '</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="font-medium">Data de Registro:</span>
+                <span>' . htmlspecialchars($dados[\'data_registro\']) . '</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-t pt-4">
+        <p class="text-center text-sm text-gray-600 mb-4">
+            Guarde este comprovante para seus registros
+        </p>
+        
+        <div class="flex space-x-4">
+            <button 
+                onclick="printCertificate()" 
+                class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200 font-medium no-print"
+            >
+                <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                </svg>
+                Imprimir
+            </button>
+            
+            <a href="/code/cipa-t3/" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-md hover:bg-gray-400 transition duration-200 font-medium text-center no-print">
+                Página Inicial
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Print Version -->
+<div class="print-only">
+    <div style="text-align: center; padding: 40px;">
+        <h1 style="font-size: 24px; margin-bottom: 30px;">COMPROVANTE DE CANDIDATURA</h1>
+        
+        <div style="border: 2px solid #333; padding: 30px; max-width: 400px; margin: 0 auto;">
+            <p style="margin-bottom: 15px;"><strong>Nome:</strong> ' . htmlspecialchars($dados[\'nome\']) . ' ' . htmlspecialchars($dados[\'sobrenome\']) . '</p>
+            <p style="margin-bottom: 15px;"><strong>Número de Candidato:</strong> ' . htmlspecialchars($dados[\'numero\']) . '</p>
+            <p style="margin-bottom: 15px;"><strong>Eleição:</strong> ' . htmlspecialchars($dados[\'eleicao\']) . '</p>
+            <p style="margin-bottom: 15px;"><strong>Data de Registro:</strong> ' . htmlspecialchars($dados[\'data_registro\']) . '</p>
+            <p style="margin-bottom: 15px;"><strong>Código de Autenticação:</strong> ' . substr(md5($dados[\'nome\'] . $dados[\'numero\'] . $dados[\'data_registro\']), 0, 8) . '</p>
+        </div>
+        
+        <p style="margin-top: 30px; font-size: 12px;">
+            Emitido em ' . date(\'d/m/Y H:i:s\') . ' - Sistema de Eleições CIPA
+        </p>
+    </div>
+</div>
+';
+
+// Limpa a sessão após exibir
+unset($_SESSION['candidatura_sucesso']);
+
+include __DIR__ . '/../layout.php';
+?>

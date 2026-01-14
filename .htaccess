@@ -1,0 +1,14 @@
+Options -Indexes
+
+
+    RewriteEngine On
+    
+    # Define a pasta do projeto como base
+    RewriteBase /code/cipa-t3/
+
+    # Se o arquivo ou pasta física existir, abre direto
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Se não existir, manda para o index.php que está DENTRO da pasta
+    RewriteRule ^ index.php [L,QSA]
